@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "usage-ai": {
+      "type": "http",
+      "url": "https://mcp.usage.ai/mcp"
+    }
+  }
+}

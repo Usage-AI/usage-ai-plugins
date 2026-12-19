@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "usage-ai",
+  "version": "1.2.3",
+  "description": "Ask about your Usage AI cloud savings, bills, commitments and recommendations. Approve recommendations and connect clouds only after you confirm each change.",
+  "author": {
+    "name": "UsageAI, Inc.",
+    "email": "support@usage.ai",
+    "url": "https://usage.ai"
+  },
+  "homepage": "https://usage.ai",
+  "repository": "https://github.com/Usage-AI/usage-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "finops",
+    "cloud cost",
+    "savings plans",
+    "reserved instances",
+    "committed use discounts",
+    "aws",
+    "google cloud",
+    "azure"
+  ]
+}

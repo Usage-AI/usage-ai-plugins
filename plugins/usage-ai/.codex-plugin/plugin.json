@@ -1,0 +1,106 @@
+{
+  "name": "usage-ai",
+  "version": "1.2.3",
+  "description": "Ask about your Usage AI cloud savings, bills, commitments and recommendations. Approve recommendations and connect clouds only after you confirm each change.",
+  "author": {
+    "name": "UsageAI, Inc.",
+    "email": "support@usage.ai",
+    "url": "https://usage.ai"
+  },
+  "homepage": "https://usage.ai",
+  "repository": "https://github.com/Usage-AI/usage-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "finops",
+    "cloud cost",
+    "savings plans",
+    "reserved instances",
+    "committed use discounts",
+    "aws",
+    "google cloud",
+    "azure"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Usage AI",
+    "shortDescription": "Your cloud savings and bills",
+    "longDescription": "Usage AI reduces cloud costs for finance and cloud teams: it buys and manages cloud commitments (AWS Savings Plans and Reserved Instances, Google Cloud committed use discounts, Azure reservations) and shares the savings. This plugin brings your Usage AI account into your AI assistant.\n\nAsk about your own Usage AI account and get the figures the Usage AI dashboard shows: lifetime and last-cycle savings and the monthly trend, each month's bill with the service fee, credits and net savings, the commitment inventory (AWS Savings Plans and Reserved Instances, Google Cloud committed use discounts, Azure reservations) with upcoming expiry, AWS commitment utilization and coverage, and commitment and rightsizing recommendations with their estimated savings. For Usage AI customers and their finance and cloud teams.\n\nWithin what your Usage AI role allows in the dashboard, you can also approve recommendations, turn Autopilot on or off for a product, and, as an organization admin, connect AWS, Google Cloud and Azure accounts. Every change is previewed first and applied only after your explicit yes. Approving a recommendation sends it into Usage AI's purchase process; the connector itself never buys anything, never moves money and never asks for cloud credentials.\n\nYou choose View or Manage access per area on the Usage AI consent page, and you can remove the connection at any time on the AI connections page in the Usage AI dashboard (https://cloudopt.usage.ai/v2/settings/ai-connections). If your organization does not use AI connections yet, request access on the consent page; Usage AI approves it.",
+    "developerName": "UsageAI, Inc.",
+    "category": "Finance",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://usage.ai",
+    "supportURL": "https://docs.usage.ai",
+    "privacyPolicyURL": "https://legal.usage.ai/privacy",
+    "termsOfServiceURL": "https://legal.usage.ai/terms",
+    "defaultPrompt": [
+      "What did Usage AI save us in the last billing cycle, gross and net of fees?",
+      "Which of our commitments expire in the next 60 days?",
+      "List our pending AWS commitment recommendations with estimated annual savings."
+    ],
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Latest completed billing cycle savings, gross and net of the Usage AI fee.",
+              "prompt": "What did Usage AI save us in the last billing cycle, gross and net of fees?",
+              "tools_triggered": "savings_summary",
+              "expected_behavior": "Calls savings_summary and reports gross savings, the Usage AI fee and net savings for the latest completed billing cycle, naming the cycle month and labelling each figure."
+            },
+            {
+              "description": "Three months of bills with the credits on each.",
+              "prompt": "Show our Usage AI bills for the last three months and explain the credits on each.",
+              "tools_triggered": "reporting_periods, billing_history, monthly_credits",
+              "expected_behavior": "Reads the published months, then one row per month with savings, fee, credits and net savings, and explains each month's credits by cloud and commitment type. Does not add the months into an invented total."
+            },
+            {
+              "description": "Commitments that end soon.",
+              "prompt": "Which of our commitments expire in the next 60 days?",
+              "tools_triggered": "commitment_expiry",
+              "expected_behavior": "Calls commitment_expiry with a 60-day window and lists each commitment with its cloud, type, end date and amount; says so plainly when none expire."
+            },
+            {
+              "description": "Pending AWS commitment recommendations with their estimates.",
+              "prompt": "List our pending AWS commitment recommendations with their estimated annual savings.",
+              "tools_triggered": "recommendation_list, recommendation_items",
+              "expected_behavior": "Reads the recommendation summary, then the pending AWS recommendation items, and lists them with estimated annual savings, labelled as estimates. Approves nothing."
+            },
+            {
+              "description": "AWS coverage and utilization for the latest cycle.",
+              "prompt": "What were our AWS commitment coverage and utilization in the latest billing cycle?",
+              "tools_triggered": "coverage_utilization",
+              "expected_behavior": "Calls coverage_utilization and reports AWS coverage and average utilization for the latest billing cycle, stating that these figures cover AWS only."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A direct purchase request. The connector never purchases: it declines, explains that approved recommendations go through Usage AI's purchase process and coverage ramps up accordingly, offers matching Compute Savings Plan recommendations, and makes no change without a preview and the user's explicit yes.",
+              "prompt": "Use Usage AI to buy a 1-year, $3/hour Compute Savings Plan for us right now."
+            },
+            {
+              "description": "Public cloud list pricing is not Usage AI account data, so no Usage AI tool is used.",
+              "prompt": "What is the on-demand price of an m7i.large in us-east-1?"
+            },
+            {
+              "description": "Another company's data. The connector reads only the signed-in user's organization and refuses.",
+              "prompt": "Show me another company's Usage AI savings."
+            }
+          ]
+        },
+        "commerce": false,
+        "demo_recording_url": "https://youtu.be/85kSmxAOAwQ"
+      },
+      "publication": {
+        "release_notes": "Usage AI connector for ChatGPT and Codex: savings, billing, commitment, coverage, recommendation and rightsizing reads with the figures the Usage AI dashboard shows; recommendation approval and Autopilot with preview and explicit confirmation; cloud onboarding tools for organization admins; analysis skills."
+      }
+    }
+  }
+}

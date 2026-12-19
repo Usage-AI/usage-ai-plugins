@@ -1,0 +1,29 @@
+{
+  "name": "usage-ai",
+  "displayName": "Usage AI",
+  "version": "1.2.3",
+  "description": "Ask about your Usage AI cloud savings, bills, commitments and recommendations. Approve recommendations and connect clouds only after you confirm each change.",
+  "author": {
+    "name": "UsageAI, Inc.",
+    "email": "support@usage.ai",
+    "url": "https://usage.ai"
+  },
+  "homepage": "https://usage.ai",
+  "repository": "https://github.com/Usage-AI/usage-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "finops",
+    "cloud cost",
+    "savings plans",
+    "reserved instances",
+    "committed use discounts",
+    "aws",
+    "google cloud",
+    "azure"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.usage.ai/blogs/usage-ai-mcp-server/",
+  "supportUrl": "https://docs.usage.ai",
+  "privacyPolicyUrl": "https://legal.usage.ai/privacy",
+  "termsOfServiceUrl": "https://legal.usage.ai/terms"
+}

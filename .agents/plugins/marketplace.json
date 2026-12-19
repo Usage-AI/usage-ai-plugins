@@ -1,0 +1,20 @@
+{
+  "name": "usage-ai",
+  "interface": {
+    "displayName": "Usage AI"
+  },
+  "plugins": [
+    {
+      "name": "usage-ai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/usage-ai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    }
+  ]
+}

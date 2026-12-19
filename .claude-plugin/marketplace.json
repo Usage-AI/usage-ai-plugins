@@ -1,0 +1,30 @@
+{
+  "name": "usage-ai",
+  "owner": {
+    "name": "UsageAI, Inc.",
+    "email": "support@usage.ai"
+  },
+  "metadata": {
+    "description": "Usage AI plugins for Claude Code and Codex.",
+    "version": "1.2.3"
+  },
+  "plugins": [
+    {
+      "name": "usage-ai",
+      "source": "./plugins/usage-ai",
+      "description": "Ask about your Usage AI cloud savings, bills, commitments and recommendations. Approve recommendations and connect clouds only after you confirm each change.",
+      "version": "1.2.3",
+      "category": "productivity",
+      "keywords": [
+        "finops",
+        "cloud cost",
+        "savings plans",
+        "reserved instances",
+        "committed use discounts",
+        "aws",
+        "google cloud",
+        "azure"
+      ]
+    }
+  ]
+}
