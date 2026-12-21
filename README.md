@@ -1,6 +1,6 @@
 # Usage AI plugins
 
-Ask about your Usage AI cloud savings, bills, commitments and recommendations. Approve recommendations and connect clouds only after you confirm each change. This repository packages the Usage AI remote MCP server and its skills for Claude Code, Codex and Kiro.
+Cloud cost optimization with Usage AI: see your cloud savings, bills, commitments and recommendations across AWS, Azure and Google Cloud. Approve recommendations and connect clouds only after you confirm each change. This repository packages the Usage AI remote MCP server and its skills for Claude Code, Codex and Kiro.
 
 Install the plugin where your AI tool supports plugins: its skills load on their own when you ask about savings, bills, commitments or recommendations, and teach the assistant how to read each figure. Adding only the server URL also works; every result then carries its own reading notes.
 

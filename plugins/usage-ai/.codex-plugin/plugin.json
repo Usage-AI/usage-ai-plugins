@@ -1,7 +1,7 @@
 {
   "name": "usage-ai",
-  "version": "1.2.3",
-  "description": "Ask about your Usage AI cloud savings, bills, commitments and recommendations. Approve recommendations and connect clouds only after you confirm each change.",
+  "version": "1.2.4",
+  "description": "Cloud cost optimization with Usage AI: see your cloud savings, bills, commitments and recommendations across AWS, Azure and Google Cloud. Approve recommendations and connect clouds only after you confirm each change.",
   "author": {
     "name": "UsageAI, Inc.",
     "email": "support@usage.ai",
@@ -11,11 +11,26 @@
   "repository": "https://github.com/Usage-AI/usage-ai-plugins",
   "license": "MIT",
   "keywords": [
+    "cloud cost optimization",
+    "cloud commitment management",
     "finops",
-    "cloud cost",
+    "rate optimization",
+    "commitment discounts",
+    "cloud cost savings",
+    "reduce cloud costs",
+    "save money on cloud bills",
+    "reduce aws bill",
+    "aws cost optimization",
+    "azure cost optimization",
+    "google cloud cost optimization",
     "savings plans",
     "reserved instances",
     "committed use discounts",
+    "azure reservations",
+    "commitment coverage",
+    "commitment utilization",
+    "expiring commitments",
+    "rightsizing",
     "aws",
     "google cloud",
     "azure"
@@ -24,8 +39,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Usage AI",
-    "shortDescription": "Your cloud savings and bills",
-    "longDescription": "Usage AI reduces cloud costs for finance and cloud teams: it buys and manages cloud commitments (AWS Savings Plans and Reserved Instances, Google Cloud committed use discounts, Azure reservations) and shares the savings. This plugin brings your Usage AI account into your AI assistant.\n\nAsk about your own Usage AI account and get the figures the Usage AI dashboard shows: lifetime and last-cycle savings and the monthly trend, each month's bill with the service fee, credits and net savings, the commitment inventory (AWS Savings Plans and Reserved Instances, Google Cloud committed use discounts, Azure reservations) with upcoming expiry, AWS commitment utilization and coverage, and commitment and rightsizing recommendations with their estimated savings. For Usage AI customers and their finance and cloud teams.\n\nWithin what your Usage AI role allows in the dashboard, you can also approve recommendations, turn Autopilot on or off for a product, and, as an organization admin, connect AWS, Google Cloud and Azure accounts. Every change is previewed first and applied only after your explicit yes. Approving a recommendation sends it into Usage AI's purchase process; the connector itself never buys anything, never moves money and never asks for cloud credentials.\n\nYou choose View or Manage access per area on the Usage AI consent page, and you can remove the connection at any time on the AI connections page in the Usage AI dashboard (https://cloudopt.usage.ai/v2/settings/ai-connections). If your organization does not use AI connections yet, request access on the consent page; Usage AI approves it.",
+    "shortDescription": "Cloud cost optimization",
+    "longDescription": "Usage AI reduces cloud costs for finance, engineering and FinOps teams. It is a cloud cost optimization and commitment management service that buys and manages cloud commitments across AWS, Microsoft Azure and Google Cloud (GCP): AWS Savings Plans and Reserved Instances, Azure reservations and Google Cloud committed use discounts. Usage AI shares the savings. This plugin brings your Usage AI account into your AI assistant, so you can see what you save on your cloud bills and find where to save more.\n\nAsk about your own Usage AI account and get the figures the Usage AI dashboard shows: gross and net savings after fees for the last billing cycle and over time, each month's bill with the service fee, credits and net savings, the commitment inventory (AWS Savings Plans and Reserved Instances, Google Cloud committed use discounts, Azure reservations) with upcoming expiry, AWS commitment utilization and coverage, and commitment and rightsizing recommendations with their estimated savings. For Usage AI customers and their finance, engineering and FinOps teams.\n\nWithin what your Usage AI role allows in the dashboard, you can also approve recommendations, turn Autopilot on or off for a product, and, as an organization admin, connect AWS, Google Cloud and Azure accounts. Every change is previewed first and applied only after your explicit yes. Approving a recommendation sends it into Usage AI's purchase process; the connector itself never buys anything, never moves money and never asks for cloud credentials.\n\nYou choose View or Manage access per area on the Usage AI consent page, and you can remove the connection at any time on the AI connections page in the Usage AI dashboard (https://cloudopt.usage.ai/v2/settings/ai-connections). If your organization does not use AI connections yet, request access on the consent page; Usage AI approves it.",
     "developerName": "UsageAI, Inc.",
     "category": "Finance",
     "capabilities": [
@@ -37,9 +52,9 @@
     "privacyPolicyURL": "https://legal.usage.ai/privacy",
     "termsOfServiceURL": "https://legal.usage.ai/terms",
     "defaultPrompt": [
-      "What did Usage AI save us in the last billing cycle, gross and net of fees?",
-      "Which of our commitments expire in the next 60 days?",
-      "List our pending AWS commitment recommendations with estimated annual savings."
+      "How can we save more money on our cloud bills?",
+      "Which cloud cost optimization opportunities could save us the most?",
+      "Show our cloud savings after fees for the last billing cycle."
     ],
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/logo.png"
